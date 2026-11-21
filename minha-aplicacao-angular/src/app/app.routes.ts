@@ -3,8 +3,22 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'produtos',
+    redirectTo: 'home',
     pathMatch: 'full',
+  },
+  {
+    path: 'home',
+    loadComponent: () =>
+      import('./aula4/pages/home/home').then(
+        (m) => m.Home
+      ),
+  },
+  {
+    path: 'contato',
+    loadComponent: () =>
+      import('./aula4/pages/contato/contato').then(
+        (m) => m.Contato
+      ),
   },
   {
     path: 'produtos',
@@ -22,6 +36,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'produtos', 
+    redirectTo: 'home', 
   }
 ];

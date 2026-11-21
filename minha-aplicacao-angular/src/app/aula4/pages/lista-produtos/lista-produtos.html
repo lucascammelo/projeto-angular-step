@@ -1,8 +1,15 @@
-<h1>Lista de Produtos</h1>
-
 <ul>
-  <li>
-    <a [routerLink]="['/produto', 10]">Ver detalhes</a>
-  </li>
+  <!-- @for cria um <li> para cada produto da lista "produtos" do .ts.
+       track produto.id = como o Angular diferencia um item do outro. -->
+  @for (produto of produtos; track produto.id) {
+
+    <!-- [routerLink] com colchetes = o destino é calculado:
+         ['/produto', produto.id] vira /produto/1, /produto/2...
+         Clicar no item abre a página de detalhe daquele produto. -->
+    <li [routerLink]="['/produto', produto.id]">{{ produto.nome }}</li>
+
+  } @empty {
+    <!-- só aparece se a lista estiver vazia -->
+    <li>Nenhum produto disponivel</li>
+  }
 </ul>
-Lista de Produtos
