@@ -29,14 +29,18 @@ export class ListaProdutos implements OnInit {
   produtos = signal<Product[]>([]);
   carregando = signal(true);
 
+  // produtoServie é uma variavel do tipo produto, ela é uma instancia/copia do servico/metodo Protudo  
   constructor(private produtoService: Produto) {}
 
   ngOnInit(): void {
     this.produtoService.listarProdutos().subscribe({
+
+      // se a o retorno da api trouxer os dados na tipagem identica a 'Produto', vai executar a funcao e setar na variavel dados, depois muda a variavel 'carregando pra false.
       next: (dados: Product[]) => {
         this.produtos.set(dados);
         this.carregando.set(false);
       },
+      //caso de algum erro, vai executar esse codigo
       error: (erro: any) => {
         console.error(erro);
         this.carregando.set(false);

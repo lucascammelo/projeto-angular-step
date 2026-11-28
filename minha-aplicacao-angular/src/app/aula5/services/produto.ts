@@ -1,3 +1,4 @@
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,6 +8,7 @@ export interface Rating {
   count: number;
 }
 
+// Procuct tem criado os parametros iguais da api, se nao, da erro.
 export interface Product {
   id: number;
   title: string;
@@ -23,6 +25,7 @@ export interface Product {
 export class Produto {
   private readonly apiUrl = 'https://fakestoreapi.com/products';
 
+  //
   constructor(private http: HttpClient) {}
 
   listarProdutos(): Observable<Product[]> {
@@ -33,3 +36,5 @@ export class Produto {
     return this.http.get<Product>(`${this.apiUrl}/${id}`);
   }
 }
+
+            
