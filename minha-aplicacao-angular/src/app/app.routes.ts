@@ -44,6 +44,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'rxjs-busca',
+    loadComponent: () =>
+      import('./pages/busca-produtos/busca-produtos').then(
+        (m) => m.BuscaProdutos
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'produtos',
   }

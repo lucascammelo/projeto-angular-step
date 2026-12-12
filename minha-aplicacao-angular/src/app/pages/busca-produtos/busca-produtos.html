@@ -1,0 +1,9 @@
+<h1>Busca de Produtos</h1>
+
+<input [formControl]="campoBusca" placeholder="Digite para buscar..." />
+
+<ul>
+  @for (item of resultados(); track item.id) {
+    <li>{{ item.title }}</li>
+  }
+</ul>
